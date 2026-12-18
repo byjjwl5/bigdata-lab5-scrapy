@@ -5,15 +5,17 @@ import scrapy
 
 
 class ShellsItem(scrapy.Item):
-    """案例1 贝壳网房源信息：楼盘名称、地址、房价"""
-    house = scrapy.Field()     # 楼盘名称
-    address = scrapy.Field()   # 楼盘地址
-    price = scrapy.Field()     # 房价（元/㎡）
+    """案例1 贝壳网（重庆新房）房源信息
+    教材 7.4 节要求字段：楼盘名称、地址、每平方米均价、总房价"""
+    house = scrapy.Field()        # 楼盘名称
+    address = scrapy.Field()      # 楼盘地址
+    avg_price = scrapy.Field()    # 每平方米均价（元/㎡）
+    total_price = scrapy.Field()  # 总房价（万元/套）
 
 
-class PoemItem(scrapy.Item):
-    """案例2 唐诗三百首：体裁、诗名、作者、详情链接"""
-    category = scrapy.Field()  # 体裁（五言绝句、七言律诗等）
-    title = scrapy.Field()     # 诗词标题
-    author = scrapy.Field()    # 作者
-    url = scrapy.Field()       # 详情页链接
+class ShiciItem(scrapy.Item):
+    """案例2 古诗文网唐诗三百首：诗词名称、作者、诗词正文
+    教材 7.5 节图 7-34 的输出字段：name、author、content"""
+    name = scrapy.Field()     # 诗词名称
+    author = scrapy.Field()   # 作者
+    content = scrapy.Field()  # 诗词正文
