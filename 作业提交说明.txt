@@ -11,20 +11,27 @@
 2. fangke_spider/                            （Scrapy 项目源码）
    ├── scrapy.cfg
    └── fangke_spider/
-       ├── items.py        （ShellsItem / PoemItem 数据结构）
+       ├── items.py        （ShellsItem / ShiciItem 数据结构）
        ├── pipelines.py    （CSV 存储 Pipeline）
        ├── settings.py     （项目配置）
        └── spiders/
-           ├── shell.py    （案例1 贝壳网房源爬虫）
-           └── poem.py     （案例2 唐诗三百首爬虫）
-3. data/
-   ├── house.csv          （案例1 采集结果：10 条房源）
-   └── poem.csv           （案例2 采集结果：320 首唐诗）
-4. screenshots/
-   ├── fangke.png         （案例1 页面截图）
-   └── poem.png           （案例2 页面截图）
-5. requirements.txt       （依赖：Scrapy、lxml）
-6. README.md              （项目说明与运行方法）
+           ├── shell.py    （案例1 贝壳网房源爬虫，多页）
+           └── shici.py    （案例2 唐诗三百首爬虫，列表+详情二次请求）
+3. pages/                                    （按教材图片还原的本地页面）
+   ├── fangke_1.html ~ fangke_3.html         （案例1 房源列表 3 页）
+   └── shici/                                （案例2 唐诗列表页 + 12 个详情页）
+4. data/
+   ├── house.csv          （案例1 采集结果：6 条房源，含总房价）
+   └── ts.csv             （案例2 采集结果：12 首诗词，含正文）
+5. screenshots/
+   ├── fangke.png         （案例1 房源页面截图）
+   ├── tangshi_list.png   （案例2 唐诗列表页截图）
+   └── tangshi_detail.png （案例2 唐诗详情页截图）
+6. requirements.txt       （依赖：Scrapy、lxml）
+7. README.md              （项目说明与运行方法）
+
+说明：两个案例均按教材第 7 章案例图片（图 7-20/7-28/7-30/7-34）还原为本地
+HTML 页面，通过 file:// 协议读取，不依赖网络、可离线复现，字段与 XPath 与教材一致。
 
 ============================================================
 二、运行环境与步骤
@@ -32,20 +39,20 @@
 Python 3.9 + Scrapy 2.13.4
 
 进入 fangke_spider 目录后执行：
-    scrapy crawl shell     # 采集贝壳网房源 → data/house.csv
-    scrapy crawl poem      # 采集唐诗三百首 → data/poem.csv
+    scrapy crawl shell          # 采集贝壳网房源（多页）→ data/house.csv
+    scrapy crawl tangshi -o ts.csv   # 采集唐诗三百首（列表+详情）→ ts.csv
 
 注意：爬虫命令名必须与爬虫类的 name 属性一致，
-否则报 KeyError: 'Spider not found'。
+否则报 KeyError: 'Spider not found'。可用 scrapy list 查看爬虫名。
 
 ============================================================
 三、数据采集结果
 ============================================================
-案例1 贝壳网房源：10 条（楼盘名称、地址、房价）
-案例2 唐诗三百首：320 首（体裁、标题、作者、详情链接）
+案例1 贝壳网房源：6 条（楼盘名称、地址、每平方米均价、总房价，3 页多页爬取）
+案例2 唐诗三百首：12 首（name 诗词名称、author 作者、content 正文，二次请求详情页）
 
 ============================================================
 四、GitHub 代码仓库
 ============================================================
 https://github.com/byjjwl5/bigdata-lab5-scrapy
-（仓库内含完整 Scrapy 项目源码、采集数据 CSV、页面截图与运行说明）
+（仓库内含完整 Scrapy 项目源码、本地页面、采集数据 CSV、页面截图与运行说明）
